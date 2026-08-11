@@ -3,883 +3,782 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>My Cute Finance 🌸</title>
+    <title>Cute Financial Planner 🌸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
-
         :root {
-            --bg-color: #fff0f5; /* LavenderBlush */
-            --primary: #ffb6c1; /* LightPink */
-            --primary-dark: #ff8da1;
-            --secondary: #e6e6fa; /* Lavender */
-            --accent: #ffebcd; /* BlanchedAlmond */
-            --text-main: #5d4037;
-            --text-light: #8d6e63;
-            --white: #ffffff;
-            --shadow: 0 8px 24px rgba(255, 182, 193, 0.4);
-            --shadow-sm: 0 4px 12px rgba(255, 182, 193, 0.2);
-            --radius: 24px;
-            --radius-sm: 16px;
+            --pink-main: #f9a8d4;
+            --pink-light: #fce7f3;
+            --pink-dark: #db2777;
+            --purple-pastel: #e9d5ff;
+            --blue-pastel: #bfdbfe;
+            --yellow-pastel: #fef08a;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Nunito', sans-serif;
-        }
-
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding: 20px;
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fef2f2 100%);
             min-height: 100vh;
+            color: #4b5563;
+        }
+        
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fdf2f8; }
+        ::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+
+        /* Glassmorphism Card Style */
+        .cute-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 25px rgba(244, 114, 182, 0.15);
+            border-radius: 1.5rem;
         }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media (min-width: 768px) {
-            .container {
-                grid-template-columns: 350px 1fr;
-            }
-        }
-
-        h1, h2, h3 {
-            color: var(--primary-dark);
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .card {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 25px;
-            box-shadow: var(--shadow);
-            border: 2px solid var(--secondary);
-        }
-
-        /* Forms & Inputs */
-        .form-group {
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        label {
-            font-weight: 700;
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        input, select {
+        /* Input Styling */
+        .cute-input {
             width: 100%;
-            padding: 14px;
-            border-radius: var(--radius-sm);
-            border: 2px solid var(--secondary);
-            background-color: #fafafa;
-            font-size: 1rem;
-            color: var(--text-main);
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            border: 2px solid #fce7f3;
+            background-color: #fff;
+            transition: all 0.3s ease;
             outline: none;
-            transition: all 0.3s;
-            appearance: none;
+            font-weight: 500;
+        }
+        .cute-input:focus {
+            border-color: #f472b6;
+            box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.2);
+        }
+        .cute-input:disabled {
+            background-color: #f3f4f6;
+            cursor: not-allowed;
         }
 
-        input:focus, select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(255, 182, 193, 0.3);
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            border-radius: var(--radius-sm);
+        /* Button Styling */
+        .cute-btn {
+            background: linear-gradient(to right, #f472b6, #fb7185);
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(244, 114, 182, 0.4);
             border: none;
-            background-color: var(--primary);
-            color: var(--white);
-            font-size: 1rem;
-            font-weight: 800;
             cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: var(--shadow-sm);
-        }
-
-        button:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            color: var(--primary-dark);
-            border: 2px solid var(--primary);
-            margin-top: 10px;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--primary);
-            color: var(--white);
-        }
-
-        /* Calendar */
-        .calendar-header {
+            width: 100%;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
-            margin-bottom: 15px;
+            gap: 0.5rem;
+        }
+        .cute-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.5);
+        }
+        .cute-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        .cute-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
 
-        .calendar-header button {
-            width: auto;
-            padding: 8px 16px;
-            font-size: 1.2rem;
-            border-radius: 12px;
-        }
-
+        /* Calendar Styling */
         .calendar-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 8px;
-            text-align: center;
+            gap: 0.5rem;
         }
-
-        .day-name {
-            font-weight: 800;
-            color: var(--primary-dark);
-            font-size: 0.9rem;
-            margin-bottom: 5px;
-        }
-
-        .day-cell {
-            background: var(--bg-color);
-            border-radius: 12px;
+        .calendar-day {
             aspect-ratio: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            border-radius: 1rem;
             cursor: pointer;
+            transition: all 0.2s ease;
             font-weight: 600;
-            transition: 0.2s;
             position: relative;
         }
-
-        .day-cell:hover {
-            background: var(--secondary);
+        .calendar-day:hover:not(.empty) {
+            background-color: #fce7f3;
             transform: scale(1.05);
         }
-
-        .day-cell.has-expense::after {
-            content: '🌸';
-            font-size: 0.6rem;
+        .calendar-day.active {
+            background: linear-gradient(to right, #f472b6, #fb7185);
+            color: white;
+            box-shadow: 0 4px 10px rgba(244, 114, 182, 0.4);
+        }
+        .calendar-day.has-expense::after {
+            content: '';
             position: absolute;
-            bottom: 2px;
+            bottom: 6px;
+            width: 6px;
+            height: 6px;
+            background-color: #ec4899;
+            border-radius: 50%;
+        }
+        .calendar-day.active.has-expense::after {
+            background-color: white;
         }
 
-        .day-cell.selected {
-            background: var(--primary);
-            color: var(--white);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .day-cell.empty {
-            background: transparent;
-            cursor: default;
-        }
-
-        .day-cell.empty:hover {
-            transform: none;
-            background: transparent;
-        }
-
-        /* Lists */
-        .expense-list, .report-list {
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .expense-item {
-            background: var(--bg-color);
-            padding: 15px;
-            border-radius: var(--radius-sm);
-            display: flex;
-            justify-content: space-between;
+        /* Category Tag Styles */
+        .cat-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
             align-items: center;
-            border-left: 5px solid var(--primary);
-        }
-
-        .expense-info h4 {
-            color: var(--text-main);
-            margin: 0 0 5px 0;
-            text-align: left;
-        }
-
-        .expense-info p {
-            color: var(--text-light);
-            font-size: 0.85rem;
-        }
-
-        .expense-amount {
-            font-weight: 800;
-            color: var(--primary-dark);
-        }
-
-        /* Modal / Prompt */
-        .swal-modal {
-            border-radius: var(--radius) !important;
+            gap: 0.25rem;
         }
         
-        /* Sync Section */
-        .sync-section {
-            margin-top: 20px;
-            text-align: center;
+        /* Modal Backdrop */
+        .modal-backdrop {
+            background: rgba(253, 242, 248, 0.8);
+            backdrop-filter: blur(4px);
         }
-        .sync-section p {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-bottom: 10px;
+        
+        .loading-spinner {
+            animation: spin 1s linear infinite;
         }
-        .sync-buttons {
-            display: flex;
-            gap: 10px;
-        }
-        .sync-buttons button {
-            font-size: 0.9rem;
-            padding: 10px;
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
-<body>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-pink-600 flex items-center justify-center gap-3">
+                <i class="fa-solid fa-wallet text-pink-400"></i>
+                My Daily Planner 🌸
+            </h1>
+            <p class="text-pink-400 font-medium mt-2">Track pengeluaran harianmu dengan estetik! ✨</p>
+        </header>
 
-    <div class="container">
-        <!-- Sidebar: Form Input & Sync -->
-        <div class="sidebar">
-            <div class="card">
-                <h2>✨ Catat Pengeluaran</h2>
-                <form id="expenseForm">
-                    <div class="form-group">
-                        <label>Tanggal</label>
-                        <input type="date" id="date" required>
+        <!-- Main Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Left Column: Calendar & Monthly Report -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                
+                <!-- Calendar Card -->
+                <div class="cute-card p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <button id="prevMonth" class="text-pink-500 hover:text-pink-700 p-2 rounded-full hover:bg-pink-50 transition">
+                            <i class="fa-solid fa-chevron-left text-xl"></i>
+                        </button>
+                        <h2 id="currentMonthYear" class="text-xl font-bold text-gray-700 capitalize">Bulan Tahun</h2>
+                        <button id="nextMonth" class="text-pink-500 hover:text-pink-700 p-2 rounded-full hover:bg-pink-50 transition">
+                            <i class="fa-solid fa-chevron-right text-xl"></i>
+                        </button>
                     </div>
                     
-                    <div class="form-group">
-                        <label>Kategori</label>
-                        <select id="category" required>
-                            <!-- Kategori di-generate oleh JS -->
-                        </select>
+                    <div class="calendar-grid text-center mb-2 text-sm font-bold text-pink-400">
+                        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-grid">
+                        <!-- Days will be generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Monthly Report Card -->
+                <div class="cute-card p-6">
+                    <h3 class="text-lg font-bold text-gray-700 mb-4 border-b-2 border-pink-100 pb-2">
+                        <i class="fa-solid fa-chart-pie text-pink-400 mr-2"></i> Laporan Bulan Ini
+                    </h3>
+                    
+                    <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-4 mb-5 text-center shadow-inner">
+                        <p class="text-sm font-semibold text-gray-500 mb-1">Total Pengeluaran</p>
+                        <h4 id="monthlyTotal" class="text-2xl font-bold text-pink-600">Rp 0</h4>
                     </div>
 
-                    <div class="form-group">
-                        <label>Nominal (Rp)</label>
-                        <input type="number" id="amount" placeholder="Contoh: 50000" required min="1">
+                    <div id="categoryBreakdown" class="space-y-3">
+                        <!-- Breakdown will be generated by JS -->
                     </div>
+                </div>
 
-                    <div class="form-group">
-                        <label>Catatan (Opsional)</label>
-                        <input type="text" id="desc" placeholder="Contoh: Beli boba">
-                    </div>
-
-                    <button type="submit">Simpan 💖</button>
-                </form>
             </div>
 
-            <!-- Fitur Export/Import -->
-            <div class="card sync-section">
-                <h3>🔄 Pindah Device?</h3>
-                <p>Download data dari HP, lalu import di laptop biar datanya pindah.</p>
-                <div class="sync-buttons">
-                    <button onclick="exportData()">Export</button>
-                    <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
-                    <button class="btn-outline" style="margin-top:0;" onclick="document.getElementById('importFile').click()">Import</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Content: Calendar & Reports -->
-        <div class="main-content">
-            <div class="card">
-                <div class="calendar-header">
-                    <button id="prevMonth">❮</button>
-                    <h2 id="monthYear" style="margin: 0;">Bulan Tahun</h2>
-                    <button id="nextMonth">❯</button>
-                </div>
+            <!-- Right Column: Transactions & Form -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
                 
-                <div class="calendar-grid">
-                    <div class="day-name">Min</div>
-                    <div class="day-name">Sen</div>
-                    <div class="day-name">Sel</div>
-                    <div class="day-name">Rab</div>
-                    <div class="day-name">Kam</div>
-                    <div class="day-name">Jum</div>
-                    <div class="day-name">Sab</div>
-                    <!-- Calendar cells generated by JS -->
+                <!-- Expense Form Card -->
+                <div class="cute-card p-6">
+                    <h3 class="text-lg font-bold text-gray-700 mb-4 border-b-2 border-pink-100 pb-2">
+                        <i class="fa-solid fa-plus-circle text-pink-400 mr-2"></i> Tambah Pengeluaran 💖
+                    </h3>
+                    
+                    <form id="expenseForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1 ml-1">Tanggal</label>
+                            <input type="date" id="expenseDate" class="cute-input" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1 ml-1">Kategori</label>
+                            <div class="relative">
+                                <select id="expenseCategory" class="cute-input appearance-none" required>
+                                    <!-- Options generated by JS -->
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-pink-400">
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1 ml-1">Nominal (Rp)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 transform -translate-y-1/2 font-bold text-pink-400">Rp</span>
+                                <input type="text" id="expenseAmount" class="cute-input pl-10" placeholder="0" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-1 ml-1">Catatan <span class="text-gray-400 font-normal">(Opsional)</span></label>
+                            <!-- Note is no longer required -->
+                            <input type="text" id="expenseNote" class="cute-input" placeholder="Mis: Beli seblak...">
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="cute-btn mt-2">
+                            <i class="fa-solid fa-check btn-icon"></i> <span class="btn-text">Simpan Pengeluaran</span>
+                        </button>
+                    </form>
                 </div>
 
-                <!-- Detail Pengeluaran Hari Ini -->
-                <div style="margin-top: 30px;">
-                    <h3 id="selectedDateTitle">Riwayat: -</h3>
-                    <div class="expense-list" id="dailyExpenseList">
-                        <!-- List daily expense -->
+                <!-- Daily Details Card -->
+                <div class="cute-card p-6 flex-grow">
+                    <div class="flex justify-between items-center mb-4 border-b-2 border-pink-100 pb-2">
+                        <h3 class="text-lg font-bold text-gray-700">
+                            <i class="fa-solid fa-list-ul text-pink-400 mr-2"></i> Riwayat Hari Ini
+                        </h3>
+                        <span id="selectedDateText" class="text-sm font-semibold bg-pink-100 text-pink-600 px-3 py-1 rounded-full"></span>
+                    </div>
+                    
+                    <div id="dailyTransactions" class="space-y-3 overflow-y-auto max-h-[300px] pr-2">
+                        <!-- Transactions generated by JS -->
+                    </div>
+                    
+                    <div id="dailyEmpty" class="text-center py-8 hidden">
+                        <i class="fa-regular fa-face-smile-wink text-4xl text-pink-200 mb-2"></i>
+                        <p class="text-gray-400 font-medium">Belum ada pengeluaran hari ini!</p>
                     </div>
                 </div>
-            </div>
 
-            <div class="card" style="margin-top: 20px;">
-                <h2>📊 Laporan Bulan Ini</h2>
-                <h1 id="totalMonthly" style="color: var(--primary-dark); font-size: 2.5rem; margin-bottom: 20px;">Rp 0</h1>
-                <div class="report-list" id="monthlyReportList">
-                    <!-- List report -->
-                </div>
             </div>
         </div>
     </div>
 
-    <!-- SweetAlert untuk UI yang lebih cute -->
-    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <!-- Custom Modal for Adding Category -->
+    <div id="categoryModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="cute-card p-6 w-11/12 max-w-sm transform scale-95 transition-transform duration-300" id="categoryModalContent">
+            <h3 class="text-lg font-bold text-gray-700 mb-4 text-center">✨ Kategori Baru ✨</h3>
+            <input type="text" id="newCategoryInput" class="cute-input mb-4 text-center" placeholder="Nama Kategori Baru...">
+            <div class="flex gap-3">
+                <button id="cancelCategoryBtn" class="flex-1 bg-gray-100 text-gray-600 font-bold py-2 rounded-xl hover:bg-gray-200 transition">Batal</button>
+                <button id="saveCategoryBtn" class="flex-1 cute-btn py-2">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div id="alertModal" class="fixed inset-0 modal-backdrop z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="cute-card p-6 w-11/12 max-w-xs text-center transform scale-95 transition-transform duration-300" id="alertModalContent">
+            <div class="w-16 h-16 bg-pink-100 text-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3 id="alertTitle" class="text-lg font-bold text-gray-700 mb-2">Pemberitahuan</h3>
+            <p id="alertMessage" class="text-sm text-gray-500 mb-6"></p>
+            <button id="closeAlertBtn" class="cute-btn py-2 w-full">Mengerti 🎀</button>
+        </div>
+    </div>
+
     <script>
-        // State Management
-        let expenses = JSON.parse(localStorage.getItem('cuteExpenses')) || [];
-        let categories = JSON.parse(localStorage.getItem('cuteCategories')) || ['Makan', 'Laundry', 'Listrik', 'Jajan'];
-        
-        let currentDate = new Date();
-        let selectedDate = new Date();
+        // ==========================================
+        // SETTING GOOGLE SHEETS API (Biar connect antar device)
+        // ==========================================
+        // Kalau lu udah bikin Google Script, masukin linknya di bawah ini.
+        // Kalau dibiarin kosong '', web ini bakal tetep jalan pake LocalStorage biasa.
+        const GOOGLE_API_URL = 'https://script.google.com/macros/s/AKfycby-JnCJDB8fpAI3mxsIO_gFbr5nA6i2rzpzIU8-wapUjbSZRgiEN2HDQGtsE0fxFDe4/exec'; 
 
-        const form = document.getElementById('expenseForm');
-        const categorySelect = document.getElementById('category');
-        const dateInput = document.getElementById('date');
-
-        // Set default date to today
-        dateInput.valueAsDate = new Date();
-
-        // Format Rupiah
-        const formatRupiah = (angka) => {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+        // --- State Management ---
+        const State = {
+            expenses: [],
+            categories: ['Makan 🍔', 'Laundry 👗', 'Listrik ⚡', 'Jajan 🍦'],
+            currentDate: new Date(),
+            selectedDate: new Date(),
+            colors: ['bg-pink-100 text-pink-600', 'bg-purple-100 text-purple-600', 'bg-blue-100 text-blue-600', 'bg-yellow-100 text-yellow-600', 'bg-green-100 text-green-600', 'bg-red-100 text-red-600']
         };
 
-        // Initialize Categories
-        function renderCategories() {
-            categorySelect.innerHTML = '';
-            categories.forEach(cat => {
+        // --- DOM Elements ---
+        const Elements = {
+            calendarDays: document.getElementById('calendarDays'),
+            currentMonthYear: document.getElementById('currentMonthYear'),
+            prevMonth: document.getElementById('prevMonth'),
+            nextMonth: document.getElementById('nextMonth'),
+            expenseForm: document.getElementById('expenseForm'),
+            expenseDate: document.getElementById('expenseDate'),
+            expenseCategory: document.getElementById('expenseCategory'),
+            expenseAmount: document.getElementById('expenseAmount'),
+            expenseNote: document.getElementById('expenseNote'),
+            submitBtn: document.getElementById('submitBtn'),
+            submitBtnText: document.querySelector('.btn-text'),
+            submitBtnIcon: document.querySelector('.btn-icon'),
+            dailyTransactions: document.getElementById('dailyTransactions'),
+            dailyEmpty: document.getElementById('dailyEmpty'),
+            selectedDateText: document.getElementById('selectedDateText'),
+            monthlyTotal: document.getElementById('monthlyTotal'),
+            categoryBreakdown: document.getElementById('categoryBreakdown'),
+            
+            // Modals
+            catModal: document.getElementById('categoryModal'),
+            catModalContent: document.getElementById('categoryModalContent'),
+            newCatInput: document.getElementById('newCategoryInput'),
+            saveCatBtn: document.getElementById('saveCategoryBtn'),
+            cancelCatBtn: document.getElementById('cancelCategoryBtn'),
+            
+            alertModal: document.getElementById('alertModal'),
+            alertModalContent: document.getElementById('alertModalContent'),
+            alertTitle: document.getElementById('alertTitle'),
+            alertMessage: document.getElementById('alertMessage'),
+            closeAlertBtn: document.getElementById('closeAlertBtn'),
+        };
+
+        // --- Formatters & Helpers ---
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        };
+
+        const formatDateToInput = (date) => {
+            const d = new Date(date);
+            let month = '' + (d.getMonth() + 1);
+            let day = '' + d.getDate();
+            const year = d.getFullYear();
+            if (month.length < 2) month = '0' + month;
+            if (day.length < 2) day = '0' + day;
+            return [year, month, day].join('-');
+        };
+
+        const formatDateToDisplay = (dateStr) => {
+            const options = { weekday: 'short', day: 'numeric', month: 'short' };
+            return new Date(dateStr).toLocaleDateString('id-ID', options);
+        };
+
+        const getCategoryColor = (categoryName) => {
+            let hash = 0;
+            for (let i = 0; i < categoryName.length; i++) {
+                hash = categoryName.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            const index = Math.abs(hash) % State.colors.length;
+            return State.colors[index];
+        };
+
+        const showAlert = (title, message) => {
+            Elements.alertTitle.textContent = title;
+            Elements.alertMessage.textContent = message;
+            Elements.alertModal.classList.remove('hidden');
+            setTimeout(() => {
+                Elements.alertModal.classList.remove('opacity-0');
+                Elements.alertModalContent.classList.remove('scale-95');
+            }, 10);
+        };
+
+        const closeAlert = () => {
+            Elements.alertModal.classList.add('opacity-0');
+            Elements.alertModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                Elements.alertModal.classList.add('hidden');
+            }, 300);
+        };
+        
+        const setBtnLoading = (isLoading) => {
+            Elements.submitBtn.disabled = isLoading;
+            if (isLoading) {
+                Elements.submitBtnIcon.className = "fa-solid fa-spinner loading-spinner btn-icon";
+                Elements.submitBtnText.textContent = "Menyimpan...";
+            } else {
+                Elements.submitBtnIcon.className = "fa-solid fa-check btn-icon";
+                Elements.submitBtnText.textContent = "Simpan Pengeluaran";
+            }
+        };
+
+        // --- Data Persistence (Hybrid: LocalStorage & Google Sheets API) ---
+        const loadData = async () => {
+            // 1. Load dari LocalStorage dulu biar tampilan instan
+            const savedExpenses = localStorage.getItem('cutePlanner_expenses');
+            if (savedExpenses) State.expenses = JSON.parse(savedExpenses);
+            const savedCategories = localStorage.getItem('cutePlanner_categories');
+            if (savedCategories) State.categories = JSON.parse(savedCategories);
+            
+            renderCategories();
+            renderCalendar();
+            renderDailyDetails();
+
+            // 2. Kalau ada link API, ambil data dari awan buat update yang terbaru
+            if (GOOGLE_API_URL !== '') {
+                try {
+                    const response = await fetch(GOOGLE_API_URL);
+                    const data = await response.json();
+                    if(data.expenses) State.expenses = data.expenses;
+                    if(data.categories && data.categories.length > 0) State.categories = data.categories;
+                    
+                    // Update tampilan setelah data baru turun
+                    saveDataLocal(); // Update local storage dengan data awan
+                    renderCategories();
+                    renderCalendar();
+                    renderDailyDetails();
+                } catch (err) {
+                    console.log("Koneksi ke Sheets gagal, pakai data lokal.", err);
+                }
+            }
+        };
+
+        const saveDataLocal = () => {
+            localStorage.setItem('cutePlanner_expenses', JSON.stringify(State.expenses));
+            localStorage.setItem('cutePlanner_categories', JSON.stringify(State.categories));
+        };
+
+        const postData = async (action, payload) => {
+            if (GOOGLE_API_URL !== '') {
+                try {
+                    await fetch(GOOGLE_API_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: action, payload: payload })
+                    });
+                } catch (err) {
+                    console.log("Gagal sync ke awan.", err);
+                }
+            }
+        };
+
+        // --- UI Rendering ---
+        const renderCategories = () => {
+            const currentVal = Elements.expenseCategory.value;
+            Elements.expenseCategory.innerHTML = '';
+            State.categories.forEach(cat => {
                 const opt = document.createElement('option');
                 opt.value = cat;
                 opt.textContent = cat;
-                categorySelect.appendChild(opt);
+                Elements.expenseCategory.appendChild(opt);
             });
             const addOpt = document.createElement('option');
             addOpt.value = 'ADD_NEW';
             addOpt.textContent = '✨ Tambah Kategori Baru...';
-            categorySelect.appendChild(addOpt);
-        }
-
-        // Handle Add New Category
-        categorySelect.addEventListener('change', function() {
-            if (this.value === 'ADD_NEW') {
-                swal({
-                    title: "Kategori Baru 🎀",
-                    text: "Masukkan nama kategori pengeluaran baru:",
-                    content: "input",
-                    button: { text: "Simpan", closeModal: true },
-                })
-                .then(name => {
-                    if (name && name.trim() !== '') {
-                        categories.push(name.trim());
-                        localStorage.setItem('cuteCategories', JSON.stringify(categories));
-                        renderCategories();
-                        this.value = name.trim();
-                    } else {
-                        this.value = categories[0];
-                    }
-                });
+            addOpt.style.fontWeight = 'bold';
+            addOpt.style.color = 'var(--pink-dark)';
+            Elements.expenseCategory.appendChild(addOpt);
+            
+            if (currentVal && currentVal !== 'ADD_NEW' && State.categories.includes(currentVal)) {
+                Elements.expenseCategory.value = currentVal;
             }
-        });
+        };
 
-        // Submit Form
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const date = document.getElementById('date').value;
-            const category = document.getElementById('category').value;
-            const amount = parseInt(document.getElementById('amount').value);
-            // Default "Tanpa catatan" jika kosong
-            const desc = document.getElementById('desc').value.trim() || 'Tanpa catatan';
-
-            const newExpense = {
-                id: Date.now(),
-                date: date,
-                category: category,
-                amount: amount,
-                desc: desc
-            };
-
-            expenses.push(newExpense);
-            localStorage.setItem('cuteExpenses', JSON.stringify(expenses));
+        const renderCalendar = () => {
+            Elements.calendarDays.innerHTML = '';
+            const year = State.currentDate.getFullYear();
+            const month = State.currentDate.getMonth();
             
-            form.reset();
-            dateInput.value = date; // keep the date
-            
-            swal("Berhasil! 🌸", "Pengeluaran berhasil dicatat!", "success", { timer: 1500, buttons: false });
-            
-            selectedDate = new Date(date);
-            currentDate = new Date(date);
-            updateUI();
-        });
-
-        // Calendar Logic
-        function renderCalendar() {
-            const grid = document.querySelector('.calendar-grid');
-            const monthYearText = document.getElementById('monthYear');
-            
-            // Hapus cell lama kecuali header hari
-            const cells = grid.querySelectorAll('.day-cell, .empty');
-            cells.forEach(cell => cell.remove());
-
-            const year = currentDate.getFullYear();
-            const month = currentDate.getMonth();
+            // Header Text
+            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            Elements.currentMonthYear.textContent = `${monthNames[month]} ${year}`;
 
             const firstDay = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-            const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-            monthYearText.textContent = `${monthNames[month]} ${year}`;
+            const selectedDateStr = formatDateToInput(State.selectedDate);
 
-            // Empty cells
+            // Empty slots before first day
             for (let i = 0; i < firstDay; i++) {
-                const emptyCell = document.createElement('div');
-                emptyCell.className = 'day-cell empty';
-                grid.appendChild(emptyCell);
+                const emptyDiv = document.createElement('div');
+                emptyDiv.className = 'calendar-day empty';
+                Elements.calendarDays.appendChild(emptyDiv);
             }
 
-            // Days
+            // Days of the month
             for (let i = 1; i <= daysInMonth; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'day-cell';
-                cell.textContent = i;
+                const dayDate = new Date(year, month, i);
+                const dayDateStr = formatDateToInput(dayDate);
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'calendar-day text-gray-600 bg-white/50 border border-pink-50';
+                dayDiv.textContent = i;
 
-                const cellDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-                
-                // Check if has expense
-                const hasExpense = expenses.some(exp => exp.date === cellDateStr);
-                if (hasExpense) cell.classList.add('has-expense');
-
-                // Check if selected
-                const selectedDateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-                if (cellDateStr === selectedDateStr) {
-                    cell.classList.add('selected');
+                // Check active
+                if (dayDateStr === selectedDateStr) {
+                    dayDiv.classList.add('active');
                 }
 
-                cell.addEventListener('click', () => {
-                    selectedDate = new Date(year, month, i);
-                    updateUI();
+                // Check if has expense (pakai substring buat mastiin match YYYY-MM-DD aja)
+                const hasExpense = State.expenses.some(exp => exp.date.substring(0,10) === dayDateStr);
+                if (hasExpense) {
+                    dayDiv.classList.add('has-expense');
+                }
+
+                dayDiv.addEventListener('click', () => {
+                    State.selectedDate = new Date(dayDate);
+                    Elements.expenseDate.value = formatDateToInput(State.selectedDate);
+                    renderCalendar(); 
+                    renderDailyDetails();
                 });
 
-                grid.appendChild(cell);
+                Elements.calendarDays.appendChild(dayDiv);
             }
-        }
-
-        document.getElementById('prevMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() - 1);
-            updateUI();
-        });
-
-        document.getElementById('nextMonth').addEventListener('click', () => {
-            currentDate.setMonth(currentDate.getMonth() + 1);
-            updateUI();
-        });
-
-        // Render Daily Details
-        function renderDailyDetails() {
-            const list = document.getElementById('dailyExpenseList');
-            const title = document.getElementById('selectedDateTitle');
             
-            const selectedDateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+            renderMonthlyReport();
+        };
+
+        const renderDailyDetails = () => {
+            const selectedDateStr = formatDateToInput(State.selectedDate);
+            Elements.selectedDateText.textContent = formatDateToDisplay(selectedDateStr);
             
-            title.textContent = `Riwayat: ${selectedDate.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
-            list.innerHTML = '';
+            const dailyExps = State.expenses.filter(exp => exp.date.substring(0,10) === selectedDateStr);
+            
+            Elements.dailyTransactions.innerHTML = '';
+            if (dailyExps.length === 0) {
+                Elements.dailyTransactions.classList.add('hidden');
+                Elements.dailyEmpty.classList.remove('hidden');
+            } else {
+                Elements.dailyTransactions.classList.remove('hidden');
+                Elements.dailyEmpty.classList.add('hidden');
+                
+                dailyExps.forEach(exp => {
+                    const el = document.createElement('div');
+                    el.className = 'bg-white rounded-xl p-3 border border-pink-50 flex justify-between items-center shadow-sm hover:shadow-md transition';
+                    const catColor = getCategoryColor(exp.category);
+                    
+                    el.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-gray-700">${exp.note}</span>
+                                <span class="cat-tag ${catColor} mt-1 w-max">${exp.category}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-pink-500">${formatRupiah(exp.amount)}</span>
+                            <button class="delete-btn text-gray-300 hover:text-red-400 transition p-1" data-id="${exp.id}">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    el.querySelector('.delete-btn').addEventListener('click', () => {
+                        deleteExpense(exp.id);
+                    });
 
-            const dailyExpenses = expenses.filter(exp => exp.date === selectedDateStr);
-
-            if (dailyExpenses.length === 0) {
-                list.innerHTML = '<div class="expense-item"><p style="text-align:center; width:100%; color:var(--text-light);">Belum ada pengeluaran hari ini. Yeay hemat! ✨</p></div>';
-                return;
+                    Elements.dailyTransactions.appendChild(el);
+                });
             }
+        };
 
-            dailyExpenses.forEach(exp => {
-                const item = document.createElement('div');
-                item.className = 'expense-item';
-                item.innerHTML = `
-                    <div class="expense-info">
-                        <h4>${exp.category}</h4>
-                        <p>${exp.desc}</p>
-                    </div>
-                    <div class="expense-amount">${formatRupiah(exp.amount)}</div>
-                `;
-                list.appendChild(item);
+        const renderMonthlyReport = () => {
+            const year = State.currentDate.getFullYear();
+            const month = State.currentDate.getMonth();
+            
+            const monthlyExps = State.expenses.filter(exp => {
+                const expDate = new Date(exp.date);
+                return expDate.getFullYear() === year && expDate.getMonth() === month;
             });
-        }
 
-        // Render Monthly Report
-        function renderMonthlyReport() {
-            const list = document.getElementById('monthlyReportList');
-            const totalEl = document.getElementById('totalMonthly');
-            list.innerHTML = '';
-
-            const year = currentDate.getFullYear();
-            const month = String(currentDate.getMonth() + 1).padStart(2, '0');
-            const monthPrefix = `${year}-${month}`;
-
-            const monthlyExpenses = expenses.filter(exp => exp.date.startsWith(monthPrefix));
-            
             let total = 0;
             const categoryTotals = {};
 
-            monthlyExpenses.forEach(exp => {
+            monthlyExps.forEach(exp => {
                 total += exp.amount;
-                categoryTotals[exp.category] = (categoryTotals[exp.category] || 0) + exp.amount;
+                if (!categoryTotals[exp.category]) categoryTotals[exp.category] = 0;
+                categoryTotals[exp.category] += exp.amount;
             });
 
-            totalEl.textContent = formatRupiah(total);
+            Elements.monthlyTotal.textContent = formatRupiah(total);
+            Elements.categoryBreakdown.innerHTML = '';
 
-            if (Object.keys(categoryTotals).length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-light);">Belum ada data bulan ini.</p>';
+            if (total === 0) {
+                Elements.categoryBreakdown.innerHTML = '<p class="text-center text-gray-400 text-sm mt-4">Belum ada data bulan ini.</p>';
                 return;
             }
 
-            // Sort by largest amount
-            const sortedCategories = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
+            const sortedCategories = Object.keys(categoryTotals).sort((a, b) => categoryTotals[b] - categoryTotals[a]);
 
-            sortedCategories.forEach(([cat, amount]) => {
-                const item = document.createElement('div');
-                item.className = 'expense-item';
-                item.style.borderLeftColor = 'var(--accent)';
-                item.innerHTML = `
-                    <div class="expense-info">
-                        <h4>${cat}</h4>
+            sortedCategories.forEach(cat => {
+                const amount = categoryTotals[cat];
+                const percentage = Math.round((amount / total) * 100);
+                const catColorClasses = getCategoryColor(cat).split(' ');
+                const bgColor = catColorClasses[0].replace('bg-', ''); 
+                
+                const colorMap = {
+                    'pink-400': '#f472b6', 'purple-400': '#c084fc', 'blue-400': '#60a5fa', 
+                    'yellow-400': '#facc15', 'green-400': '#4ade80', 'red-400': '#f87171',
+                    'pink-100': '#fce7f3'
+                };
+                
+                const baseColorName = bgColor.split('-')[0];
+                const barColor = colorMap[`${baseColorName}-400`] || '#f472b6';
+
+                const el = document.createElement('div');
+                el.className = 'mb-3';
+                el.innerHTML = `
+                    <div class="flex justify-between items-center mb-1 text-sm font-bold text-gray-600">
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full inline-block" style="background-color: ${barColor}"></span> ${cat}</span>
+                        <span>${formatRupiah(amount)}</span>
                     </div>
-                    <div class="expense-amount">${formatRupiah(amount)}</div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="h-2.5 rounded-full" style="width: ${percentage}%; background-color: ${barColor}"></div>
+                    </div>
                 `;
-                list.appendChild(item);
+                Elements.categoryBreakdown.appendChild(el);
             });
-        }
-
-        // Export/Import Logic
-        function exportData() {
-            const dataToSave = {
-                expenses: expenses,
-                categories: categories
-            };
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataToSave));
-            const dlAnchorElem = document.createElement('a');
-            dlAnchorElem.setAttribute("href", dataStr);
-            dlAnchorElem.setAttribute("download", "cute_finance_backup.json");
-            dlAnchorElem.click();
-            dlAnchorElem.remove();
-        }
-
-        function importData(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    if(data.expenses && data.categories) {
-                        localStorage.setItem('cuteExpenses', JSON.stringify(data.expenses));
-                        localStorage.setItem('cuteCategories', JSON.stringify(data.categories));
-                        expenses = data.expenses;
-                        categories = data.categories;
-                        updateUI();
-                        renderCategories();
-                        swal("Yayy! 🎉", "Data berhasil di-import!", "success");
-                    } else {
-                        swal("Ups!", "Format file salah wok.", "error");
-                    }
-                } catch (err) {
-                    swal("Error", "Gagal membaca file json.", "error");
-                }
-            };
-            reader.readAsText(file);
-            // reset input file
-            event.target.value = '';
-        }
-
-        // Master Update
-        function updateUI() {
-            renderCalendar();
-            renderDailyDetails();
-            renderMonthlyReport();
-        }
-
-        // Init
-        renderCategories();
-        updateUI();
-
-    <script>
-    // ⚠️ GANTI STRING DI BAWAH PAKE WEB APP URL PUNYA LU SENDIRI!
-    const API_URL = 'https://script.google.com/macros/s/AKfycby-JnCJDB8fpAI3mxsIO_gFbr5nA6i2rzpzIU8-wapUjbSZRgiEN2HDQGtsE0fxFDe4/exec';
-
-    // State Management
-    let expenses = [];
-    let categories = [];
-    let currentDate = new Date();
-    let selectedDate = new Date();
-
-    const form = document.getElementById('expenseForm');
-    const categorySelect = document.getElementById('category');
-    const dateInput = document.getElementById('date');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    dateInput.valueAsDate = new Date();
-
-    const formatRupiah = (angka) => {
-        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
-    };
-
-    // --- FITUR SINKRONISASI KE GOOGLE SHEETS ---
-    
-    // 1. Ambil data saat web dibuka
-    async function fetchData() {
-        submitBtn.textContent = 'Loading Data... ⏳';
-        submitBtn.disabled = true;
-        try {
-            const response = await fetch(API_URL);
-            const data = await response.json();
-            expenses = data.expenses;
-            categories = data.categories;
-            renderCategories();
-            updateUI();
-        } catch (error) {
-            swal("Error", "Gagal connect ke Google Sheets", "error");
-        } finally {
-            submitBtn.textContent = 'Simpan 💖';
-            submitBtn.disabled = false;
-        }
-    }
-
-    // 2. Kirim data baru ke Google Sheets
-    async function postData(action, payload) {
-        submitBtn.textContent = 'Menyimpan... ⏳';
-        submitBtn.disabled = true;
-        try {
-            await fetch(API_URL, {
-                method: 'POST',
-                body: JSON.stringify({ action: action, payload: payload })
-            });
-        } catch (error) {
-            console.error(error);
-        } finally {
-            submitBtn.textContent = 'Simpan 💖';
-            submitBtn.disabled = false;
-        }
-    }
-
-    // Initialize Categories
-    function renderCategories() {
-        categorySelect.innerHTML = '';
-        categories.forEach(cat => {
-            const opt = document.createElement('option');
-            opt.value = cat;
-            opt.textContent = cat;
-            categorySelect.appendChild(opt);
-        });
-        const addOpt = document.createElement('option');
-        addOpt.value = 'ADD_NEW';
-        addOpt.textContent = '✨ Tambah Kategori Baru...';
-        categorySelect.appendChild(addOpt);
-    }
-
-    // Handle Add New Category
-    categorySelect.addEventListener('change', function() {
-        if (this.value === 'ADD_NEW') {
-            swal({
-                title: "Kategori Baru 🎀",
-                text: "Masukkan nama kategori pengeluaran baru:",
-                content: "input",
-                button: { text: "Simpan", closeModal: true },
-            })
-            .then(name => {
-                if (name && name.trim() !== '') {
-                    const newCat = name.trim();
-                    categories.push(newCat);
-                    renderCategories();
-                    this.value = newCat;
-                    // Tembak ke Sheets
-                    postData('addCategory', { name: newCat });
-                } else {
-                    this.value = categories[0] || '';
-                }
-            });
-        }
-    });
-
-    // Submit Form
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const date = document.getElementById('date').value;
-        const category = document.getElementById('category').value;
-        const amount = parseInt(document.getElementById('amount').value);
-        const desc = document.getElementById('desc').value.trim() || 'Tanpa catatan';
-
-        const newExpense = {
-            id: Date.now(), // Generate unique ID
-            date: date,
-            category: category,
-            amount: amount,
-            desc: desc
         };
 
-        // Update UI Local dulu biar cepet (Optimistic UI)
-        expenses.push(newExpense);
-        form.reset();
-        dateInput.value = date;
-        selectedDate = new Date(date);
-        currentDate = new Date(date);
-        updateUI();
+        // --- Event Handlers ---
+        Elements.expenseAmount.addEventListener('input', function(e) {
+            let val = this.value.replace(/[^0-9]/g, '');
+            if (val) {
+                this.value = new Intl.NumberFormat('id-ID').format(val);
+            } else {
+                this.value = '';
+            }
+        });
 
-        // Background sync ke Google Sheets
-        await postData('addExpense', newExpense);
+        Elements.expenseCategory.addEventListener('change', function(e) {
+            if (this.value === 'ADD_NEW') {
+                Elements.catModal.classList.remove('hidden');
+                setTimeout(() => {
+                    Elements.catModal.classList.remove('opacity-0');
+                    Elements.catModalContent.classList.remove('scale-95');
+                    Elements.newCatInput.focus();
+                }, 10);
+            }
+        });
+
+        const closeCatModal = () => {
+            Elements.catModal.classList.add('opacity-0');
+            Elements.catModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                Elements.catModal.classList.add('hidden');
+                if(Elements.expenseCategory.value === 'ADD_NEW') Elements.expenseCategory.selectedIndex = 0;
+            }, 300);
+            Elements.newCatInput.value = '';
+        };
+
+        Elements.cancelCatBtn.addEventListener('click', closeCatModal);
         
-        swal("Berhasil! 🌸", "Pengeluaran udah kesimpen di awan!", "success", { timer: 1500, buttons: false });
-    });
+        Elements.saveCatBtn.addEventListener('click', async () => {
+            const newCat = Elements.newCatInput.value.trim();
+            if (newCat) {
+                if(State.categories.includes(newCat)) {
+                    showAlert('Ops!', 'Kategori ini sudah ada yaa 🎀');
+                    return;
+                }
+                State.categories.push(newCat);
+                saveDataLocal();
+                renderCategories();
+                Elements.expenseCategory.value = newCat;
+                closeCatModal();
+                
+                // Sinkron ke awan
+                await postData('addCategory', { name: newCat });
+            } else {
+                showAlert('Eits!', 'Nama kategorinya jangan dikosongin dong 🌸');
+            }
+        });
 
-    // Calendar Logic (Sama seperti sebelumnya)
-    function renderCalendar() {
-        const grid = document.querySelector('.calendar-grid');
-        const monthYearText = document.getElementById('monthYear');
-        const cells = grid.querySelectorAll('.day-cell, .empty');
-        cells.forEach(cell => cell.remove());
+        Elements.closeAlertBtn.addEventListener('click', closeAlert);
 
-        const year = currentDate.getFullYear();
-        const month = currentDate.getMonth();
-        const firstDay = new Date(year, month, 1).getDay();
-        const daysInMonth = new Date(year, month + 1, 0).getDate();
-        const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-        
-        monthYearText.textContent = `${monthNames[month]} ${year}`;
-
-        for (let i = 0; i < firstDay; i++) {
-            const emptyCell = document.createElement('div');
-            emptyCell.className = 'day-cell empty';
-            grid.appendChild(emptyCell);
-        }
-
-        for (let i = 1; i <= daysInMonth; i++) {
-            const cell = document.createElement('div');
-            cell.className = 'day-cell';
-            cell.textContent = i;
-            const cellDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+        // Form Submit
+        Elements.expenseForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
             
-            // Fix timezone format issue
-            const hasExpense = expenses.some(exp => exp.date.substring(0,10) === cellDateStr);
-            if (hasExpense) cell.classList.add('has-expense');
+            const dateStr = Elements.expenseDate.value;
+            const category = Elements.expenseCategory.value;
+            const amountStr = Elements.expenseAmount.value.replace(/\./g, '');
+            const amount = parseInt(amountStr, 10);
+            
+            // Note jadi opsional, fallback "Tanpa catatan"
+            let note = Elements.expenseNote.value.trim();
+            if (!note) note = "Tanpa catatan";
 
-            const selectedDateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
-            if (cellDateStr === selectedDateStr) cell.classList.add('selected');
+            if (!dateStr || !category || isNaN(amount) || amount <= 0 || category === 'ADD_NEW') {
+                showAlert('Hmm...', 'Pastikan semua isian angka sudah diisi dengan benar ya ✨');
+                return;
+            }
 
-            cell.addEventListener('click', () => {
-                selectedDate = new Date(year, month, i);
-                updateUI();
+            setBtnLoading(true);
+
+            const newExpense = {
+                id: Date.now().toString(),
+                date: dateStr,
+                category,
+                amount,
+                note: note // menggunakan variabel note yang sudah di-cek
+            };
+
+            // 1. Simpan dan update UI lokal langsung (biar nggak nunggu)
+            State.expenses.push(newExpense);
+            saveDataLocal();
+            
+            Elements.expenseAmount.value = '';
+            Elements.expenseNote.value = '';
+            
+            State.selectedDate = new Date(dateStr);
+            State.currentDate = new Date(dateStr); 
+            
+            renderCalendar();
+            renderDailyDetails();
+            
+            // Cute effect
+            Elements.expenseForm.classList.add('scale-[0.98]');
+            setTimeout(() => Elements.expenseForm.classList.remove('scale-[0.98]'), 150);
+
+            // 2. Sinkronisasi ke awan di background
+            await postData('addExpense', {
+                id: newExpense.id,
+                date: newExpense.date,
+                category: newExpense.category,
+                amount: newExpense.amount,
+                desc: newExpense.note
             });
-            grid.appendChild(cell);
-        }
-    }
+            
+            setBtnLoading(false);
+        });
 
-    document.getElementById('prevMonth').addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() - 1);
-        updateUI();
-    });
+        const deleteExpense = (id) => {
+            State.expenses = State.expenses.filter(exp => exp.id !== id);
+            saveDataLocal();
+            renderCalendar();
+            renderDailyDetails();
+            // Optional: Tambahin postData('deleteExpense', id) kalau bikin hapus data di Apps Script-nya
+        };
 
-    document.getElementById('nextMonth').addEventListener('click', () => {
-        currentDate.setMonth(currentDate.getMonth() + 1);
-        updateUI();
-    });
-
-    // Render Daily Details
-    function renderDailyDetails() {
-        const list = document.getElementById('dailyExpenseList');
-        const title = document.getElementById('selectedDateTitle');
-        const selectedDateStr = `${selectedDate.getFullYear()}-${String(selectedDate.getMonth() + 1).padStart(2, '0')}-${String(selectedDate.getDate()).padStart(2, '0')}`;
+        Elements.prevMonth.addEventListener('click', () => {
+            State.currentDate.setMonth(State.currentDate.getMonth() - 1);
+            renderCalendar();
+        });
         
-        title.textContent = `Riwayat: ${selectedDate.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
-        list.innerHTML = '';
-
-        const dailyExpenses = expenses.filter(exp => exp.date.substring(0,10) === selectedDateStr);
-
-        if (dailyExpenses.length === 0) {
-            list.innerHTML = '<div class="expense-item"><p style="text-align:center; width:100%; color:var(--text-light);">Belum ada pengeluaran hari ini. Yeay hemat! ✨</p></div>';
-            return;
-        }
-
-        dailyExpenses.forEach(exp => {
-            const item = document.createElement('div');
-            item.className = 'expense-item';
-            item.innerHTML = `
-                <div class="expense-info">
-                    <h4>${exp.category}</h4>
-                    <p>${exp.desc}</p>
-                </div>
-                <div class="expense-amount">${formatRupiah(exp.amount)}</div>
-            `;
-            list.appendChild(item);
-        });
-    }
-
-    // Render Monthly Report
-    function renderMonthlyReport() {
-        const list = document.getElementById('monthlyReportList');
-        const totalEl = document.getElementById('totalMonthly');
-        list.innerHTML = '';
-
-        const year = currentDate.getFullYear();
-        const month = String(currentDate.getMonth() + 1).padStart(2, '0');
-        const monthPrefix = `${year}-${month}`;
-
-        const monthlyExpenses = expenses.filter(exp => exp.date.startsWith(monthPrefix));
-        let total = 0;
-        const categoryTotals = {};
-
-        monthlyExpenses.forEach(exp => {
-            total += exp.amount;
-            categoryTotals[exp.category] = (categoryTotals[exp.category] || 0) + exp.amount;
+        Elements.nextMonth.addEventListener('click', () => {
+            State.currentDate.setMonth(State.currentDate.getMonth() + 1);
+            renderCalendar();
         });
 
-        totalEl.textContent = formatRupiah(total);
+        // --- Initialization ---
+        const init = () => {
+            Elements.expenseDate.value = formatDateToInput(State.selectedDate);
+            loadData(); // Load local + fetch API
+        };
 
-        if (Object.keys(categoryTotals).length === 0) {
-            list.innerHTML = '<p style="text-align:center; color:var(--text-light);">Belum ada data bulan ini.</p>';
-            return;
-        }
+        window.addEventListener('DOMContentLoaded', init);
 
-        const sortedCategories = Object.entries(categoryTotals).sort((a, b) => b[1] - a[1]);
-        sortedCategories.forEach(([cat, amount]) => {
-            const item = document.createElement('div');
-            item.className = 'expense-item';
-            item.style.borderLeftColor = 'var(--accent)';
-            item.innerHTML = `
-                <div class="expense-info">
-                    <h4>${cat}</h4>
-                </div>
-                <div class="expense-amount">${formatRupiah(amount)}</div>
-            `;
-            list.appendChild(item);
-        });
-    }
-
-    function updateUI() {
-        renderCalendar();
-        renderDailyDetails();
-        renderMonthlyReport();
-    }
-
-    // Eksekusi tarik data pertama kali load
-    fetchData();
-
-</script>
+    </script>
 </body>
 </html>
